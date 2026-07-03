@@ -1,0 +1,37 @@
+import numpy as np
+
+# Enter the number of students
+n = int(input("Enter number of students: "))
+
+# Create an empty list to store marks
+marks = []
+
+# Get marks from the user
+for i in range(n):
+    mark = int(input(f"Enter marks of student {i+1}: "))
+    marks.append(mark)
+
+# Convert list to NumPy array
+marks = np.array(marks)
+
+# Display student marks
+print("\n----- Student Marks Report -----")
+print("Student Marks :", marks)
+
+# Calculate statistics
+total = np.sum(marks)
+average = np.mean(marks)
+highest = np.max(marks)
+lowest = np.min(marks)
+
+# Count passed and failed students
+passed = np.sum(marks >= 35)
+failed = np.sum(marks < 35)
+
+# Display results
+print("Total Marks      :", total)
+print("Average Marks    :", average)
+print("Highest Marks    :", highest)
+print("Lowest Marks     :", lowest)
+print("Passed Students  :", passed)
+print("Failed Students  :", failed)
